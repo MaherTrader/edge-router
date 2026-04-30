@@ -1,0 +1,14 @@
+{
+  "name": "edge-request-router",
+  "version": "1.0.0",
+  "description": "Lightweight Edge Function for request routing and header normalization",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build step required'"
+  },
+  "devDependencies": {
+    "netlify-cli": "latest"
+  }
+}
