@@ -1,61 +1,75 @@
- 🚀 Edge Router — Netlify Deployment Guide
-📌 Requirements (پیش‌نیازها)
+# 🚀 Edge Router — Netlify Deployment Guide
 
-برای اجرای این پروژه نیاز داری به:
+## 📌 Requirements
 
-یک حساب Netlify
-یک سرور یا API Backend (Upstream Server)
-مثال: VPS، API شخصی، یا هر سرویس HTTP
-آدرس HTTPS معتبر برای سرور (ترجیحاً)
-Node.js (فقط برای لوکال تست)
-⚙️ Deploy on Netlify (روش اصلی)
-1. Import Project
+To run this project, you need:
 
-برو به:
+- A Netlify account
+- A server or API backend (Upstream Server)
+  - Example: VPS, custom API, or any HTTP service
+- A valid HTTPS address for the server (preferred)
+- Node.js (local testing only)
 
-https://app.netlify.com
+## ⚙️ Deploy on Netlify (Primary Method)
 
-بعد:
+### 1. Import Project
 
-Add new site → Import existing project
+Go to: [https://app.netlify.com](https://app.netlify.com)
 
-ریپوی خودت را انتخاب کن:
+Then:
 
-MaherTrader/edge-router
-2. Build Settings
-Build command: npm run build
-Publish directory: public
-3. Add Environment Variable
+**Add new site → Import existing project**
 
-برو به:
+Select your repository:
 
-Site settings → Environment variables
+`MaherTrader/edge-router`
 
-و اینو اضافه کن:
+### 2. Build Settings
+
+- **Build command:** `npm run build`
+- **Publish directory:** `public`
+
+### 3. Add Environment Variable
+
+Go to:
+
+**Site settings → Environment variables**
+
+Add this variable:
+
 
 UPSTREAM_BASE=https://your-server.com:443
-⚠️ مهم:
-باید HTTPS باشد
-باید port داشته باشد (مثل :443 یا :8443)
-4. Deploy
-Deploys → Trigger deploy
-🌐 نحوه کار
 
-بعد از Deploy:
+text
 
+> **⚠️ Important:**  
+> - Must be HTTPS  
+> - Must include a port (e.g., `:443` or `:8443`)
+
+### 4. Deploy
+
+**Deploys → Trigger deploy**
+
+## 🌐 How It Works
+
+After deployment:
 https://your-site.netlify.app
 
-تمام request ها به این منتقل می‌شوند:
+text
 
-UPSTREAM_BASE
-مثال:
-Netlify	Backend
-/api/test	https://your-server.com/api/test
-/login	https://your-server.com/login
-🧠 نکته مهم (خیلی مهم)
+All requests are forwarded to `UPSTREAM_BASE`.
 
-این پروژه:
+**Example:**
 
-خودش سرور نیست ❌
-فقط یک Relay / Router است ✔
-بدون backend کار نمی‌کند ✔
+| Netlify                | Backend                              |
+|------------------------|--------------------------------------|
+| `/api/test`            | `https://your-server.com/api/test`   |
+| `/login`               | `https://your-server.com/login`      |
+
+## 🧠 Very Important Note
+
+This project:
+
+- ❌ Is **NOT** a server itself
+- ✔️ Is **only** a relay / router
+- ✔️ Does **NOT** work without a backend
