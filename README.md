@@ -19,3 +19,18 @@ Built on Netlify Edge Functions for fast, global request handling.
 ---
 
 ## 📁 Structure
+edge-router/
+│
+├── src/               # Core routing logic
+├── middleware/        # Middleware handlers
+├── routes/            # Route definitions
+├── utils/             # Helper functions
+├── config/            # Configuration files
+└── index.js           # Entry point
+
+---
+
+## ⚙️ Installation
+git clone https://github.com/MaherTrader/edge-router.git
+cd edge-router
+npm install
