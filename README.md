@@ -1,36 +1,61 @@
-# edge-router
-Lightweight edge function for request routing and header normalization.
+ 🚀 Edge Router — Netlify Deployment Guide
+📌 Requirements (پیش‌نیازها)
 
-# 🚀 Edge Router
+برای اجرای این پروژه نیاز داری به:
 
-Lightweight edge function for request routing and header normalization.  
-Built on Netlify Edge Functions for fast, global request handling.
+یک حساب Netlify
+یک سرور یا API Backend (Upstream Server)
+مثال: VPS، API شخصی، یا هر سرویس HTTP
+آدرس HTTPS معتبر برای سرور (ترجیحاً)
+Node.js (فقط برای لوکال تست)
+⚙️ Deploy on Netlify (روش اصلی)
+1. Import Project
 
----
+برو به:
 
-## ✨ Features
+https://app.netlify.com
 
-- ⚡ Edge execution (low latency)
-- 🔁 Request routing to configurable upstream
-- 🧹 Header filtering & normalization
-- 🌐 Preserves client IP (`x-forwarded-for`)
-- 📦 No build step required
+بعد:
 
----
+Add new site → Import existing project
 
-## 📁 Structure
-edge-router/
-│
-├── src/               # Core routing logic
-├── middleware/        # Middleware handlers
-├── routes/            # Route definitions
-├── utils/             # Helper functions
-├── config/            # Configuration files
-└── index.js           # Entry point
+ریپوی خودت را انتخاب کن:
 
----
+MaherTrader/edge-router
+2. Build Settings
+Build command: npm run build
+Publish directory: public
+3. Add Environment Variable
 
-## ⚙️ Installation
-git clone https://github.com/MaherTrader/edge-router.git
-cd edge-router
-npm install
+برو به:
+
+Site settings → Environment variables
+
+و اینو اضافه کن:
+
+UPSTREAM_BASE=https://your-server.com:443
+⚠️ مهم:
+باید HTTPS باشد
+باید port داشته باشد (مثل :443 یا :8443)
+4. Deploy
+Deploys → Trigger deploy
+🌐 نحوه کار
+
+بعد از Deploy:
+
+https://your-site.netlify.app
+
+تمام request ها به این منتقل می‌شوند:
+
+UPSTREAM_BASE
+مثال:
+Netlify	Backend
+/api/test	https://your-server.com/api/test
+/login	https://your-server.com/login
+🧠 نکته مهم (خیلی مهم)
+
+این پروژه:
+
+خودش سرور نیست ❌
+فقط یک Relay / Router است ✔
+بدون backend کار نمی‌کند ✔
